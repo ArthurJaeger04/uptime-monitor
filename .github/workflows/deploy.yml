@@ -1,0 +1,50 @@
+name: Deploy na AWS
+
+# Manual de propósito: só roda quando você clicar em "Run workflow".
+# Pré-requisitos (ver README, seção "Deploy na AWS"):
+#   - secret AWS_DEPLOY_ROLE_ARN: role IAM com confiança OIDC no GitHub (sem chave de acesso guardada)
+#   - secret TFVARS: conteúdo do seu terraform.tfvars
+#   - backend remoto do Terraform configurado (S3), para o state não se perder entre execuções
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write # necessário para o login via OIDC
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: sa-east-1
+
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "~1.9"
+
+      - name: Terraform apply
+        working-directory: infra
+        env:
+          TFVARS: ${{ secrets.TFVARS }}
+        run: |
+          printf '%s' "$TFVARS" > terraform.tfvars
+          terraform init -input=false
+          terraform apply -input=false -auto-approve
+          terraform output

@@ -1,0 +1,12 @@
+# Copie para terraform.tfvars (que fica fora do git) e ajuste.
+aws_region             = "sa-east-1"
+check_interval_minutes = 5
+retention_days         = 30
+# alert_email          = "seu-email@exemplo.com"
+
+sites = [
+  { id = "spark", name = "Spark (SparkMC)", url = "https://sparkm.cc" },
+  { id = "hyris", name = "Hyris", url = "https://hyris.com.br" },
+  { id = "belart", name = "Belart Doceria", url = "https://belartdoceria.vercel.app" },
+  { id = "github", name = "GitHub (controle)", url = "https://github.com" },
+]
