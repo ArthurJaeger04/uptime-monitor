@@ -6,6 +6,10 @@ Toda a infraestrutura é código (**Terraform**), roda em **AWS Lambda + DynamoD
 
 ![CI](../../actions/workflows/ci.yml/badge.svg)
 
+### 🟢 No ar: [dashboard ao vivo](https://xuzrov0i5f.execute-api.sa-east-1.amazonaws.com/) · [API JSON](https://xuzrov0i5f.execute-api.sa-east-1.amazonaws.com/api/overview)
+
+Rodando na AWS em `sa-east-1` (São Paulo), checando os sites a cada 5 minutos.
+
 ## Arquitetura
 
 ```mermaid
