@@ -6,6 +6,7 @@ retention_days         = 30
 
 sites = [
   { id = "spark", name = "Spark (SparkMC)", url = "https://sparkm.cc" },
+  { id = "spark-dashboard", name = "Spark (dashboard)", url = "https://sparkm.cc/dashboard" },
   { id = "hyris", name = "Hyris", url = "https://hyris.com.br" },
   { id = "belart", name = "Belart Doceria", url = "https://belartdoceria.vercel.app" },
   { id = "sportdocs", name = "SportDocs", url = "https://sportdocs.com.br" },
